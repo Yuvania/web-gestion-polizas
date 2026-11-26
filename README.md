@@ -1,54 +1,89 @@
-# React + TypeScript + Vite
+# Interfaz web de gestión de pólizas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para administrar pólizas de seguros y asegurados. Permite iniciar sesión, consultar y buscar pólizas, y registrar, editar y eliminar pólizas y asegurados desde un panel de administración.
 
-Currently, two official plugins are available:
+El proyecto se desarrolló como solución a una prueba técnica de desarrollo de software. Consume la API REST del repositorio [api-gestion-polizas](https://github.com/Yuvania/api-gestion-polizas).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- **Inicio de sesión** contra la API y protección de las rutas del panel.
+- **Panel principal** con navegación lateral y barra superior.
+- **Asegurados:** listado, registro, edición y eliminación.
+- **Pólizas:** listado, búsqueda con filtros (número de póliza, tipo, fecha de vencimiento, cédula y nombre del asegurado), registro, edición y eliminación.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tecnologías
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+| Componente | Tecnología |
+|---|---|
+| Biblioteca de interfaz | React 19 con TypeScript 5 |
+| Herramienta de construcción | Vite 6 |
+| Navegación | React Router 7 |
+| Comunicación con la API | Axios y Fetch API |
+| Estilos | Bootstrap 5 y React Icons |
+| Calidad de código | ESLint 9 con typescript-eslint |
+
+## Estructura del proyecto
+
+| Carpeta | Contenido |
+|---|---|
+| `src/api/` | Cliente HTTP y servicios de asegurados y pólizas |
+| `src/auth/` | Servicio de autenticación, contexto de sesión y ruta protegida |
+| `src/paginas/` | Pantallas: inicio de sesión, panel, asegurados y pólizas |
+| `src/componentes/` | Barra lateral, barra superior y estructura del panel |
+| `src/interfaces/` | Tipos de TypeScript del dominio |
+| `src/routes/` | Definición de rutas |
+
+## Rutas
+
+| Ruta | Pantalla |
+|---|---|
+| `/` | Inicio de sesión |
+| `/dashboard` | Panel principal |
+| `/dashboard/asegurados` | Listado de asegurados |
+| `/dashboard/asegurados/nuevo` y `/dashboard/asegurados/editar/:cedulaAsegurado` | Registro y edición de un asegurado |
+| `/dashboard/polizas` | Listado y búsqueda de pólizas |
+| `/dashboard/polizas/nueva` y `/dashboard/polizas/editar/:numeroPoliza` | Registro y edición de una póliza |
+
+## Requisitos
+
+- Node.js 18 o superior y npm
+- La API [api-gestion-polizas](https://github.com/Yuvania/api-gestion-polizas) en ejecución, con su base de datos creada
+
+## Instalación y ejecución
+
+```bash
+git clone https://github.com/Yuvania/web-gestion-polizas
+cd web-gestion-polizas
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+La aplicación queda disponible en la dirección que indica Vite (por defecto, `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+La interfaz espera la API en `https://localhost:7019/api`. Si la API corre en otra dirección, actualice `baseURL` en `src/api/axiosClient.ts` y la dirección de inicio de sesión en `src/auth/authService.ts`.
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+## Scripts
+
+| Comando | Acción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo con recarga automática |
+| `npm run build` | Verificación de tipos y compilación para producción |
+| `npm run preview` | Vista previa de la compilación |
+| `npm run lint` | Análisis estático con ESLint |
+
+## Usuario de prueba
+
+Con los datos iniciales de la API, puede ingresar con el usuario `admin` y la contraseña `1234`, solo para pruebas locales.
+
+## Consideraciones para un entorno productivo
+
+Esta solución responde al alcance de una prueba técnica. Antes de usarla en producción se recomienda:
+
+- Leer la dirección de la API desde una variable de entorno de Vite (`import.meta.env`) en lugar de escribirla en el código.
+- Autenticar con un token emitido por la API (por ejemplo, JWT) en lugar de guardar los datos del usuario en `localStorage`.
+- Unificar las llamadas a la API en un solo cliente HTTP y centralizar el manejo de errores.
+- Agregar pruebas automatizadas de componentes y flujos.
+
+## Autoría
+
+Desarrollado por Yuvania Castillo.
